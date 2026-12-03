@@ -1,0 +1,25 @@
+@if (visible()) {
+  <section class="loading-screen" role="status" aria-live="polite" aria-label="Loading portfolio">
+    <div class="loading-grid" aria-hidden="true"></div>
+    <div class="loading-content">
+      <div class="loading-brand"><span class="brand-mark">YK</span><span>BUILDING DIGITAL EXPERIENCES</span></div>
+      <div class="editor-window" aria-hidden="true">
+        <div class="editor-toolbar"><span></span><span></span><span></span><small>portfolio.ts</small></div>
+        <div class="editor-code">
+          <span class="line-number">01</span><span><b>const</b> developer = <i>'Yassine'</i>;</span>
+          <span class="line-number">02</span><span><b>const</b> passion = [<i>'software'</i>, <i>'AI'</i>];</span>
+          <span class="line-number">03</span><span><b>while</b> (learning) {{ '{' }} <em>build();</em> {{ '}' }}</span>
+          <span class="line-number">04</span><span class="cursor-line"><b>return</b> <i>'creative solutions'</i>;</span>
+        </div>
+      </div>
+      <div class="loading-footer">
+        <div class="loading-status"><span class="status-pulse"></span><span>{{ status() }}</span></div>
+        <strong>{{ progress() }}<small>%</small></strong>
+      </div>
+      <div class="progress-track" role="progressbar" [attr.aria-valuenow]="progress()" aria-valuemin="0" aria-valuemax="100" aria-label="Portfolio loading progress">
+        <span [style.width.%]="progress()"></span>
+      </div>
+      <div class="loading-caption"><span>ANGULAR · TYPESCRIPT · CREATIVITY</span><span>EST. 2026</span></div>
+    </div>
+  </section>
+}
