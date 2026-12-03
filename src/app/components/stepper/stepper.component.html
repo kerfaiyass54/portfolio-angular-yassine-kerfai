@@ -1,4 +1,4 @@
-<section class="stepper" [class.large-stepper]="large()" [style.--step-accent]="steps()[activeIndex()]?.accent ?? null" aria-label="Progress steps">
+<section class="stepper" [class.large-stepper]="large()" [style.--step-accent]="steps()[activeIndex()]?.accent ?? null" [attr.aria-label]="i18n.text('stepper.aria')">
   <div class="step-track">
     @for (step of steps(); track $index; let i = $index) {
       <button
@@ -32,7 +32,7 @@
     [attr.aria-valuenow]="activeIndex() + 1"
     [attr.aria-valuemin]="1"
     [attr.aria-valuemax]="steps().length"
-    [attr.aria-label]="'Step ' + (activeIndex() + 1) + ' of ' + steps().length"
+    [attr.aria-label]="i18n.text('stepper.step') + ' ' + (activeIndex() + 1) + ' / ' + steps().length""
   >
     <span
       class="progress-fill"
@@ -47,7 +47,7 @@
       aria-live="polite"
     >
       <div class="step-content-top">
-        <span class="content-eyebrow">YOUR PROJECT, STEP BY STEP</span>
+        <span class="content-eyebrow">{{ i18n.text('stepper.projectEyebrow') }}</span>
         @if (showStepNumbers()) {
           <span class="step-count"
             >{{ (activeIndex() + 1).toString().padStart(2, '0') }}
@@ -63,7 +63,7 @@
         <p class="step-body">{{ current.content }}</p>
       }
       @if (current.items?.length) {
-        <ul class="step-items" aria-label="Items in this step">
+        <ul class="step-items" [attr.aria-label]="i18n.text('stepper.items')">
           @for (item of current.items; track item.name) {
             <li
               class="step-item"
@@ -85,9 +85,9 @@
             [disabled]="activeIndex() === 0"
             (click)="previous()"
           >
-            <i class="bi bi-arrow-left" aria-hidden="true"></i> Back</button
+            <i class="bi bi-arrow-left" aria-hidden="true"></i> {{ i18n.text('stepper.back') }}</button
           ><button type="button" class="next-button" (click)="next()">
-            {{ activeIndex() === steps().length - 1 ? 'Finish' : 'Continue'
+            {{ activeIndex() === steps().length - 1 ? i18n.text('stepper.finish') : i18n.text('stepper.continue')
             }}<i class="bi bi-arrow-right" aria-hidden="true"></i>
           </button>
         </div>
