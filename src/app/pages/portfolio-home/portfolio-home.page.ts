@@ -204,6 +204,7 @@ export class PortfolioHomePage {
   protected selectedProject: PortfolioProject | null = null;
   protected carouselDirection: 'forward' | 'backward' = 'forward';
   protected carouselAnimationKey = 0;
+  private pointerStartX: number | null = null;
   private readonly projectDialog = viewChild.required<ActionDialogComponent>('projectDialog');
 
   protected get visibleProjects(): PortfolioProject[] {
@@ -211,6 +212,41 @@ export class PortfolioHomePage {
       { length: 3 },
       (_, offset) => this.projects[(this.activeProjectIndex + offset) % this.projects.length],
     );
+  }
+
+  protected onCarouselPointerDown(event: PointerEvent): void {
+    this.pointerStartX = event.clientX;
+  }
+
+  protected onCarouselPointerUp(event: PointerEvent): void {
+    if (this.pointerStartX === null) return;
+    const distance = event.clientX - this.pointerStartX;
+    this.pointerStartX = null;
+    if (Math.abs(distance) < 48) return;
+    event.preventDefault();
+    if (distance < 0) this.nextProject();
+    else this.previousProject();
+  }
+
+  protected onCarouselPointerCancel(): void {
+    this.pointerStartX = null;
+  }
+
+  protected onCarouselKeydown(event: KeyboardEvent): void {
+    if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      this.nextProject();
+    } else if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      this.previousProject();
+    }
+  }
+
+  protected goToProject(index: number): void {
+    if (index === this.activeProjectIndex) return;
+    this.carouselDirection = index > this.activeProjectIndex ? 'forward' : 'backward';
+    this.activeProjectIndex = index;
+    this.carouselAnimationKey++;
   }
 
   protected previousProject(): void {
