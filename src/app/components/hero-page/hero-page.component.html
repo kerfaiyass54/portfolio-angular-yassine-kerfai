@@ -1,34 +1,32 @@
 <section class="hero-section" id="hero">
   <div class="hero-meta">
-    <span class="eyebrow"><i></i> {{ i18n.text('hero.category') }}</span
-    ><span class="hero-count">YK <span>—</span> 2026</span>
+    <span class="eyebrow"><i></i> {{ i18n.text('hero.category') }}</span>
+    <span class="hero-count">YK <span>—</span> 2026</span>
   </div>
   <div class="hero-main">
     <div class="hero-copy">
-      <p class="hero-role">
-        {{ i18n.text('role') }} <span>·</span> {{ i18n.text('layout.portfolio') }}
-      </p>
-      <h1 class="hero-title" [attr.aria-label]="i18n.text('hero.title')">
-        <span class="title-line">{{ i18n.text('hero.title') }}</span>
-      </h1>
+      <p class="hero-role">{{ i18n.text('role') }} <span>·</span> {{ i18n.text('layout.portfolio') }}</p>
+      <h1 class="hero-title" [attr.aria-label]="i18n.text('hero.title')"><span class="title-line">{{ i18n.text('hero.title') }}</span></h1>
       <p class="hero-description">{{ i18n.text('hero.description') }}</p>
       <div class="hero-actions">
-        <a class="primary-action" href="#projects"
-          >{{ i18n.text('hero.primary') }}
-          <i class="bi bi-arrow-down-right" aria-hidden="true"></i></a
-        ><a class="text-action" href="#links"
-          >{{ i18n.text('hero.secondary') }} <i class="bi bi-arrow-up-right" aria-hidden="true"></i
-        ></a>
+        <a class="primary-action" href="#projects">{{ i18n.text('hero.primary') }} <i class="bi bi-arrow-down-right" aria-hidden="true"></i></a>
+        <a class="text-action" href="#links">{{ i18n.text('hero.secondary') }} <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
       </div>
     </div>
-    <div class="hero-art" aria-hidden="true">
-      <div class="art-disc"><span>YK</span><i class="disc-spark">✳</i></div>
-      <span class="art-caption" [innerHTML]="i18n.text('hero.art')"></span
-      ><span class="art-cross">+</span>
-    </div>
   </div>
-  <a class="scroll-note" href="#details"
-    ><span>{{ i18n.text('hero.scroll') }}</span
-    ><i class="bi bi-arrow-down" aria-hidden="true"></i
-  ></a>
+  <div class="hero-cards" aria-label="A little more about Yassine">
+    <app-flip-card ariaLabel="Software engineering and what I build" frontLabel="01 / WHAT I BUILD" backLabel="ENGINEERING FOCUS">
+      <div card-front><span class="hero-card-icon"><i class="bi bi-braces" aria-hidden="true"></i></span><h3>Ideas into software.</h3><p>I design and build full-stack applications, data workflows, and useful digital products.</p></div>
+      <div card-back><h3>From UI to infrastructure.</h3><p>Angular, Java, Spring Boot, Python, databases, APIs, CI/CD, and cloud-native architecture.</p></div>
+    </app-flip-card>
+    <app-flip-card ariaLabel="Curiosity and continuous learning" frontLabel="02 / ALWAYS CURIOUS" backLabel="HOW I GROW">
+      <div card-front><span class="hero-card-icon"><i class="bi bi-lightbulb" aria-hidden="true"></i></span><h3>Learn. Experiment. Improve.</h3><p>I enjoy exploring new tools and turning unfamiliar ideas into practical projects.</p></div>
+      <div card-back><h3>Beyond the comfort zone.</h3><p>Currently exploring agentic AI, distributed systems, software architecture, and better developer experiences.</p></div>
+    </app-flip-card>
+    <app-flip-card ariaLabel="Football and life outside code" frontLabel="03 / OFF THE KEYBOARD" backLabel="A LITTLE FUN">
+      <div card-front><span class="hero-card-icon"><i class="bi bi-trophy" aria-hidden="true"></i></span><h3>Football keeps me going.</h3><p>A good match, a new challenge, and time with a great team are always welcome.</p></div>
+      <div card-back><h3>Team spirit matters.</h3><p>Curiosity, collaboration, and consistency matter just as much outside software as they do in a project.</p></div>
+    </app-flip-card>
+  </div>
+  <a class="scroll-note" href="#details"><span>{{ i18n.text('hero.scroll') }}</span><i class="bi bi-arrow-down" aria-hidden="true"></i></a>
 </section>

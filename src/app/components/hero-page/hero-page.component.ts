@@ -1,10 +1,12 @@
 import { Component, ChangeDetectionStrategy, inject, input } from '@angular/core';
 import { LanguageService } from '../../services/language.service';
+import { FlipCardComponent } from '../flip-card/flip-card.component';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-hero-page',
   standalone: true,
+  imports: [FlipCardComponent],
   templateUrl: './hero-page.component.html',
   styleUrl: './hero-page.component.css',
 })
