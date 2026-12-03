@@ -65,7 +65,7 @@
   transition: color 0.25s;
 }
 .step-trigger.current {
-  color: var(--step-ink);
+  color: var(--step-accent);
 }
 .step-trigger.current .step-number {
   transform: scale(1.06);
