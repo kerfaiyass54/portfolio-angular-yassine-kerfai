@@ -703,3 +703,10 @@
   .project-card { user-select: none; -webkit-user-select: none; }
 }
 @media (prefers-reduced-motion: reduce) { .carousel-dots button { transition: none; } }
+
+@media (min-width: 701px) and (max-width: 900px) {
+  .projects-track .project-card:nth-child(3) { display: none; }
+}
+@media (max-width: 700px) {
+  .projects-track .project-card:nth-child(n + 2) { display: none; }
+}
