@@ -228,6 +228,10 @@ export class PortfolioHomePage {
     else this.previousProject();
   }
 
+  protected onCarouselPointerCancel(): void {
+    this.pointerStartX = null;
+  }
+
   protected onCarouselKeydown(event: KeyboardEvent): void {
     if (event.key === 'ArrowRight') {
       event.preventDefault();
