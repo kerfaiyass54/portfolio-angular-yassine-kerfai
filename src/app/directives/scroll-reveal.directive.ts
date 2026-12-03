@@ -12,24 +12,27 @@ export class ScrollRevealDirective implements AfterViewInit, OnDestroy {
   ngAfterViewInit(): void {
     const node = this.element.nativeElement;
     Array.from(node.children).forEach((child, index) => {
-      (child as HTMLElement).style.setProperty('--reveal-index', index.toString());
+      (child as HTMLElement).style.setProperty('--reveal-index', String(index));
     });
-    if (
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-      !('IntersectionObserver' in window)
-    ) {
+
+    const reducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion || typeof IntersectionObserver === 'undefined') {
       node.classList.add('is-visible');
       return;
     }
 
     this.observer = new IntersectionObserver(
-      ([entry], observer) => {
-        if (entry.isIntersecting) {
-          node.classList.add('is-visible');
-          observer.unobserve(node);
-        }
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        node.classList.add('is-visible');
+        this.observer?.unobserve(node);
       },
-      { threshold: 0.12, rootMargin: '0px 0px -36px 0px' },
+      {
+        threshold: 0.08,
+        rootMargin: '0px 0px -10% 0px',
+      },
     );
     this.observer.observe(node);
   }
