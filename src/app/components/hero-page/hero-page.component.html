@@ -14,18 +14,18 @@
       </div>
     </div>
   </div>
-  <div class="hero-cards" aria-label="A little more about Yassine">
-    <app-flip-card ariaLabel="Software engineering and what I build" frontLabel="01 / WHAT I BUILD" backLabel="ENGINEERING FOCUS">
-      <div card-front><span class="hero-card-icon"><i class="bi bi-braces" aria-hidden="true"></i></span><h3>Ideas into software.</h3><p>I design and build full-stack applications, data workflows, and useful digital products.</p></div>
-      <div card-back><h3>From UI to infrastructure.</h3><p>Angular, Java, Spring Boot, Python, databases, APIs, CI/CD, and cloud-native architecture.</p></div>
+  <div class="hero-cards" [attr.aria-label]="i18n.text('hero.cards.aria')">
+    <app-flip-card [ariaLabel]="i18n.text('hero.card1.aria')" [frontLabel]="i18n.text('hero.card1.frontLabel')" [backLabel]="i18n.text('hero.card1.backLabel')">
+      <div card-front><span class="hero-card-icon"><i class="bi bi-braces" aria-hidden="true"></i></span><h3>{{ i18n.text('hero.card1.frontTitle') }}</h3><p>{{ i18n.text('hero.card1.frontText') }}</p></div>
+      <div card-back><h3>{{ i18n.text('hero.card1.backTitle') }}</h3><p>{{ i18n.text('hero.card1.backText') }}</p></div>
     </app-flip-card>
-    <app-flip-card ariaLabel="Curiosity and continuous learning" frontLabel="02 / ALWAYS CURIOUS" backLabel="HOW I GROW">
-      <div card-front><span class="hero-card-icon"><i class="bi bi-lightbulb" aria-hidden="true"></i></span><h3>Learn. Experiment. Improve.</h3><p>I enjoy exploring new tools and turning unfamiliar ideas into practical projects.</p></div>
-      <div card-back><h3>Beyond the comfort zone.</h3><p>Currently exploring agentic AI, distributed systems, software architecture, and better developer experiences.</p></div>
+    <app-flip-card [ariaLabel]="i18n.text('hero.card2.aria')" [frontLabel]="i18n.text('hero.card2.frontLabel')" [backLabel]="i18n.text('hero.card2.backLabel')">
+      <div card-front><span class="hero-card-icon"><i class="bi bi-lightbulb" aria-hidden="true"></i></span><h3>{{ i18n.text('hero.card2.frontTitle') }}</h3><p>{{ i18n.text('hero.card2.frontText') }}</p></div>
+      <div card-back><h3>{{ i18n.text('hero.card2.backTitle') }}</h3><p>{{ i18n.text('hero.card2.backText') }}</p></div>
     </app-flip-card>
-    <app-flip-card ariaLabel="Football and life outside code" frontLabel="03 / OFF THE KEYBOARD" backLabel="A LITTLE FUN">
-      <div card-front><span class="hero-card-icon"><i class="bi bi-trophy" aria-hidden="true"></i></span><h3>Football keeps me going.</h3><p>A good match, a new challenge, and time with a great team are always welcome.</p></div>
-      <div card-back><h3>Team spirit matters.</h3><p>Curiosity, collaboration, and consistency matter just as much outside software as they do in a project.</p></div>
+    <app-flip-card [ariaLabel]="i18n.text('hero.card3.aria')" [frontLabel]="i18n.text('hero.card3.frontLabel')" [backLabel]="i18n.text('hero.card3.backLabel')">
+      <div card-front><span class="hero-card-icon"><i class="bi bi-trophy" aria-hidden="true"></i></span><h3>{{ i18n.text('hero.card3.frontTitle') }}</h3><p>{{ i18n.text('hero.card3.frontText') }}</p></div>
+      <div card-back><h3>{{ i18n.text('hero.card3.backTitle') }}</h3><p>{{ i18n.text('hero.card3.backText') }}</p></div>
     </app-flip-card>
   </div>
   <a class="scroll-note" href="#details"><span>{{ i18n.text('hero.scroll') }}</span><i class="bi bi-arrow-down" aria-hidden="true"></i></a>
