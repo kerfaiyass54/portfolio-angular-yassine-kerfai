@@ -31,10 +31,10 @@ export class SidebarComponent {
     { label: 'Get in touch', icon: 'bi bi-chat-left-text', href: '#contact' },
   ]);
   readonly languages = input([
-    { code: 'en', label: 'EN' },
-    { code: 'fr', label: 'FR' },
-    { code: 'ar', label: 'AR' },
-    { code: 'de', label: 'DE' },
+    { code: 'en', label: 'EN', flag: 'gb' },
+    { code: 'fr', label: 'FR', flag: 'fr' },
+    { code: 'ar', label: 'AR', flag: 'tn' },
+    { code: 'de', label: 'DE', flag: 'de' },
   ]);
   readonly selectedLanguage = input('en');
   readonly languageChange = output<string>();
