@@ -3,6 +3,7 @@ import { LanguageService } from '../../services/language.service';
 
 export interface StepItem {
   title: string;
+  accent?: string;
   icon?: string;
   description?: string;
   content?: string;

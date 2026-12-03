@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
+import { LanguageService } from '../../services/language.service';
 import { StepItem, StepperComponent } from '../stepper/stepper.component';
 
 @Component({
@@ -9,10 +10,12 @@ import { StepItem, StepperComponent } from '../stepper/stepper.component';
   styleUrl: './skills.component.css',
 })
 export class SkillsComponent {
-  protected readonly groups: StepItem[] = [
+  protected readonly i18n = inject(LanguageService);
+  protected readonly groups = computed<StepItem[]>(() => [
     {
-      title: 'Languages & Frameworks',
-      description: 'Programming languages and frameworks from my engineering work.',
+      title: this.i18n.text('skills.programming'),
+      description: this.i18n.text('skills.programmingDescription'),
+      accent: '#e46f45',
       items: [
         { name: 'Java', icon: 'devicon-java-plain' },
         { name: 'Python', icon: 'devicon-python-plain' },
@@ -33,8 +36,9 @@ export class SkillsComponent {
       ],
     },
     {
-      title: 'Databases',
-      description: 'Relational, document, search, and in-memory data stores.',
+      title: this.i18n.text('skills.databases'),
+      description: this.i18n.text('skills.databasesDescription'),
+      accent: '#4d9b7a',
       items: [
         { name: 'PostgreSQL', icon: 'devicon-postgresql-plain' },
         { name: 'MongoDB', icon: 'devicon-mongodb-plain' },
@@ -43,8 +47,9 @@ export class SkillsComponent {
       ],
     },
     {
-      title: 'AI / ML',
-      description: 'Agentic AI, retrieval workflows, and practical machine learning.',
+      title: this.i18n.text('skills.ai'),
+      description: this.i18n.text('skills.aiDescription'),
+      accent: '#7778d7',
       items: [
         { name: 'LangChain', icon: 'bi bi-link-45deg' },
         { name: 'LangGraph', icon: 'bi bi-diagram-3' },
@@ -62,8 +67,9 @@ export class SkillsComponent {
       ],
     },
     {
-      title: 'DevOps & Cloud',
-      description: 'Containerization, CI/CD, infrastructure, and cloud tooling.',
+      title: this.i18n.text('skills.devops'),
+      description: this.i18n.text('skills.devopsDescription'),
+      accent: '#3e94bd',
       items: [
         { name: 'Docker', icon: 'devicon-docker-plain' },
         { name: 'Kubernetes', icon: 'devicon-kubernetes-plain' },
@@ -77,8 +83,9 @@ export class SkillsComponent {
       ],
     },
     {
-      title: 'Other',
-      description: 'Messaging, integration, security, testing, and observability.',
+      title: this.i18n.text('skills.other'),
+      description: this.i18n.text('skills.otherDescription'),
+      accent: '#b38a45',
       items: [
         { name: 'Apache Kafka', icon: 'devicon-apachekafka-original' },
         { name: 'Kafka Streams', icon: 'devicon-apachekafka-original' },
@@ -102,5 +109,5 @@ export class SkillsComponent {
         { name: 'Prometheus', icon: 'devicon-prometheus-original' },
       ],
     },
-  ];
+  ]);
 }
