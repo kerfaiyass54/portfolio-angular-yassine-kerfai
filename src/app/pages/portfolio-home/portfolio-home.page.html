@@ -27,7 +27,7 @@
       >
         <i class="bi bi-arrow-left" aria-hidden="true"></i>
       </button>
-      <div class="projects-viewport" tabindex="0" (pointerdown)="onCarouselPointerDown($event)" (pointerup)="onCarouselPointerUp($event)" (pointercancel)="onCarouselPointerUp($event)" (keydown)="onCarouselKeydown($event)" [attr.aria-label]="i18n.text('projects.aria') + '. Use arrow keys or swipe to browse.'">
+      <div class="projects-viewport" tabindex="0" (pointerdown)="onCarouselPointerDown($event)" (pointerup)="onCarouselPointerUp($event)" (pointercancel)="onCarouselPointerCancel()" (keydown)="onCarouselKeydown($event)" [attr.aria-label]="i18n.text('projects.aria') + '. Use arrow keys or swipe to browse.'">
         <div
           class="projects-track"
           aria-live="polite"
