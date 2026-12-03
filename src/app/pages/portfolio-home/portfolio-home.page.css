@@ -689,3 +689,17 @@
     animation: none;
   }
 }
+
+/* Keyboard and touch-friendly carousel interaction. */
+.projects-viewport { cursor: grab; touch-action: pan-y; outline: none; }
+.projects-viewport:active { cursor: grabbing; }
+.projects-viewport:focus-visible { border-radius: 18px; outline: 3px solid var(--accent); outline-offset: 4px; }
+.carousel-dots button { transition: width .28s ease, background .28s ease, transform .28s ease; }
+.carousel-dots button:hover { transform: scale(1.25); background: var(--accent); }
+.carousel-dots button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+@media (max-width: 700px) {
+  .projects-viewport { overflow: visible; }
+  .projects-track { gap: 12px; }
+  .project-card { user-select: none; -webkit-user-select: none; }
+}
+@media (prefers-reduced-motion: reduce) { .carousel-dots button { transition: none; } }
