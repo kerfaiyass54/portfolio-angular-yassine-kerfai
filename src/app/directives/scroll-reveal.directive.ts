@@ -25,14 +25,10 @@ export class ScrollRevealDirective implements AfterViewInit, OnDestroy {
 
     this.observer = new IntersectionObserver(
       ([entry]) => {
-        if (!entry?.isIntersecting) return;
-        node.classList.add('is-visible');
-        this.observer?.unobserve(node);
+        if (!entry) return;
+        node.classList.toggle('is-visible', entry.isIntersecting);
       },
-      {
-        threshold: 0.08,
-        rootMargin: '0px 0px -10% 0px',
-      },
+      { threshold: 0.08, rootMargin: '0px 0px -8% 0px' },
     );
     this.observer.observe(node);
   }
