@@ -1,4 +1,4 @@
-<section class="stepper" [class.large-stepper]="large()" aria-label="Progress steps">
+<section class="stepper" [class.large-stepper]="large()" [style.--step-accent]="steps()[activeIndex()]?.accent ?? null" aria-label="Progress steps">
   <div class="step-track">
     @for (step of steps(); track $index; let i = $index) {
       <button
@@ -7,6 +7,7 @@
         [class.current]="i === activeIndex()"
         [class.complete]="i < activeIndex()"
         [attr.aria-current]="i === activeIndex() ? 'step' : null"
+        [style.--step-accent]="step.accent ?? null"
         (click)="selectStep(i)"
       >
         @if (showStepNumbers()) {
