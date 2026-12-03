@@ -81,38 +81,32 @@ a:focus-visible {
 }
 .scroll-reveal {
   opacity: 0;
-  transform: translateY(22px);
+  filter: blur(3px);
+  transform: translate3d(0, 28px, 0) scale(.99);
   transition:
-    opacity 0.7s ease,
-    transform 0.7s cubic-bezier(0.2, 0.75, 0.2, 1);
+    opacity .72s cubic-bezier(.2, .75, .2, 1),
+    filter .72s cubic-bezier(.2, .75, .2, 1),
+    transform .72s cubic-bezier(.2, .75, .2, 1);
 }
 .scroll-reveal.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  filter: blur(0);
+  transform: translate3d(0, 0, 0) scale(1);
 }
 .scroll-reveal.is-visible > * {
-  animation: section-child-enter 0.65s cubic-bezier(0.2, 0.75, 0.2, 1) both;
-  animation-delay: calc(var(--reveal-index, 0) * 90ms);
+  animation: section-child-enter .68s cubic-bezier(.2, .75, .2, 1) both;
+  animation-delay: calc(var(--reveal-index, 0) * 105ms);
 }
 @keyframes section-child-enter {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; filter: blur(3px); transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; filter: blur(0); transform: translate3d(0, 0, 0); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .scroll-reveal {
+  .scroll-reveal, .scroll-reveal.is-visible {
     opacity: 1;
+    filter: none;
     transform: none;
     transition: none;
   }
-}
-@media (prefers-reduced-motion: reduce) {
-  .scroll-reveal.is-visible > * {
-    animation: none;
-  }
+  .scroll-reveal.is-visible > * { animation: none; }
 }
