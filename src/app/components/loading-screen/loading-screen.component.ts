@@ -15,6 +15,8 @@ export class LoadingScreenComponent implements OnInit {
   protected readonly visible = signal(true);
   protected readonly status = signal('Initializing workspace');
 
+  private completionScheduled = false;
+
   private readonly stages = [
     { threshold: 0, label: 'Initializing workspace' },
     { threshold: 24, label: 'Loading components' },
@@ -32,7 +34,8 @@ export class LoadingScreenComponent implements OnInit {
         const stage = [...this.stages].reverse().find((item) => next >= item.threshold);
         if (stage) this.status.set(stage.label);
 
-        if (next === 100) {
+        if (next === 100 && !this.completionScheduled) {
+          this.completionScheduled = true;
           this.status.set('Ready to build something great');
           timer(520)
             .pipe(takeUntilDestroyed(this.destroyRef))
