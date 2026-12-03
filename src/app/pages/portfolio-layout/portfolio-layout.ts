@@ -10,14 +10,13 @@ import {
 } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { SidebarComponent, SidebarLink } from '../../components/sidebar/sidebar.component';
-import { LoadingScreenComponent } from '../../components/loading-screen/loading-screen.component';
 import { LanguageService } from '../../services/language.service';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-portfolio-layout',
   standalone: true,
-  imports: [RouterOutlet, SidebarComponent, LoadingScreenComponent],
+  imports: [RouterOutlet, SidebarComponent],
   templateUrl: './portfolio-layout.html',
   styleUrl: './portfolio-layout.css',
 })
