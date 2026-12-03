@@ -1,18 +1,21 @@
-import { Component } from '@angular/core';
-import { StepItem } from '../stepper/stepper.component';
+import { Component, computed, inject } from '@angular/core';
+import { LanguageService } from '../../services/language.service';
+import { StepItem, StepperComponent } from '../stepper/stepper.component';
 
 @Component({
   selector: 'app-skills',
   standalone: true,
-  imports: [],
+  imports: [StepperComponent],
   templateUrl: './skills.component.html',
   styleUrl: './skills.component.css',
 })
 export class SkillsComponent {
-  protected readonly groups: StepItem[] = [
+  protected readonly i18n = inject(LanguageService);
+  protected readonly groups = computed<StepItem[]>(() => [
     {
-      title: 'Languages & Frameworks',
-      description: 'Programming languages and frameworks from my engineering work.',
+      title: this.i18n.text('skills.programming'),
+      description: this.i18n.text('skills.programmingDescription'),
+      accent: '#e46f45',
       items: [
         { name: 'Java', icon: 'devicon-java-plain' },
         { name: 'Python', icon: 'devicon-python-plain' },
@@ -33,8 +36,9 @@ export class SkillsComponent {
       ],
     },
     {
-      title: 'Databases',
-      description: 'Relational, document, search, and in-memory data stores.',
+      title: this.i18n.text('skills.databases'),
+      description: this.i18n.text('skills.databasesDescription'),
+      accent: '#4d9b7a',
       items: [
         { name: 'PostgreSQL', icon: 'devicon-postgresql-plain' },
         { name: 'MongoDB', icon: 'devicon-mongodb-plain' },
@@ -43,8 +47,9 @@ export class SkillsComponent {
       ],
     },
     {
-      title: 'AI / ML',
-      description: 'Agentic AI, retrieval workflows, and practical machine learning.',
+      title: this.i18n.text('skills.ai'),
+      description: this.i18n.text('skills.aiDescription'),
+      accent: '#7778d7',
       items: [
         { name: 'LangChain', icon: 'bi bi-link-45deg' },
         { name: 'LangGraph', icon: 'bi bi-diagram-3' },
@@ -62,8 +67,9 @@ export class SkillsComponent {
       ],
     },
     {
-      title: 'DevOps & Cloud',
-      description: 'Containerization, CI/CD, infrastructure, and cloud tooling.',
+      title: this.i18n.text('skills.devops'),
+      description: this.i18n.text('skills.devopsDescription'),
+      accent: '#3e94bd',
       items: [
         { name: 'Docker', icon: 'devicon-docker-plain' },
         { name: 'Kubernetes', icon: 'devicon-kubernetes-plain' },
@@ -77,8 +83,9 @@ export class SkillsComponent {
       ],
     },
     {
-      title: 'Other',
-      description: 'Messaging, integration, security, testing, and observability.',
+      title: this.i18n.text('skills.other'),
+      description: this.i18n.text('skills.otherDescription'),
+      accent: '#b38a45',
       items: [
         { name: 'Apache Kafka', icon: 'devicon-apachekafka-original' },
         { name: 'Kafka Streams', icon: 'devicon-apachekafka-original' },
@@ -102,35 +109,5 @@ export class SkillsComponent {
         { name: 'Prometheus', icon: 'devicon-prometheus-original' },
       ],
     },
-  ];
-  protected descriptionFor(name: string, group: StepItem): string {
-    const descriptions: Record<string, string> = {
-      Java: 'Builds reliable, object-oriented backend services and enterprise applications.',
-      Python: 'Powers automation, data processing, APIs, and machine-learning workflows.',
-      TypeScript: 'Adds type safety and maintainability to large JavaScript applications.',
-      Angular: 'Builds structured, component-driven web applications and reactive interfaces.',
-      'Spring Boot': 'Creates production-ready Java APIs, services, and microservice backends.',
-      '.NET': 'Builds performant services and APIs with the modern .NET ecosystem.',
-      PostgreSQL: 'Stores relational data with transactions, indexing, and advanced SQL queries.',
-      MongoDB: 'Handles flexible document data for applications and service integrations.',
-      Redis: 'Provides fast in-memory caching and lightweight data structures.',
-      Elasticsearch: 'Enables full-text search, log analysis, and fast analytical queries.',
-      LangChain: 'Connects language models with prompts, tools, and external data sources.',
-      LangGraph: 'Orchestrates stateful, multi-step workflows and collaborating AI agents.',
-      RAG: 'Grounds model responses in relevant documents retrieved from a knowledge base.',
-      'Tool Calling': 'Lets AI workflows invoke validated application functions and services.',
-      'Multi-Agent Systems': 'Splits complex tasks across specialized agents with coordinated outputs.',
-      Docker: 'Packages applications and dependencies into reproducible containers.',
-      Kubernetes: 'Orchestrates containerized workloads, scaling, and service recovery.',
-      'CI/CD': 'Automates build, test, validation, and delivery pipelines.',
-      'Apache Kafka': 'Streams events between distributed services with durable messaging.',
-      Keycloak: 'Centralizes identity, authentication, and role-based access management.',
-      Playwright: 'Automates realistic browser interactions for end-to-end testing.',
-      'REST APIs': 'Defines resource-oriented HTTP contracts for service communication.',
-      OAuth2: 'Delegates secure access through standardized authorization flows.',
-      JWT: 'Carries signed claims used by services to validate identity and permissions.',
-    };
-    return descriptions[name] ?? `${name} is part of my ${group.title.toLowerCase()} toolkit: ${group.description}`;
-  }
-
+  ]);
 }
