@@ -1,22 +1,36 @@
 <section class="skills-section" aria-labelledby="skills-title">
   <header class="skills-heading">
-    <div>
-      <span class="skills-kicker">03 / TECHNICAL SKILLS</span>
-      <h2 id="skills-title">Tools I work with.</h2>
-    </div>
-    <p>From software engineering to AI and infrastructure, organized by focus.</p>
+    <div><span class="skills-kicker">03 / TECHNICAL SKILLS</span><h2 id="skills-title">Tools I work with.</h2></div>
+    <p>Explore the technologies behind my software, data, AI, and infrastructure work. Focus a card or hover to turn it over.</p>
   </header>
-
-  <div class="skills-stepper-wrap">
-    <div class="skills-stepper-note">
-      <span><i class="bi bi-grid-3x3-gap" aria-hidden="true"></i> SKILL GROUPS</span
-      ><span>Select a step to explore</span>
-    </div>
-    <app-stepper
-      [steps]="groups"
-      [showNavigationControls]="false"
-      [large]="true"
-      [showStepNumbers]="false"
-    />
+  <div class="skills-groups">
+    @for (group of groups; track group.title; let groupIndex = $index) {
+      <section class="skill-group" [class]="'skill-group skill-group-' + groupIndex" [attr.aria-labelledby]="'skill-group-' + groupIndex">
+        <header class="skill-group-heading">
+          <div><span class="group-index">0{{ groupIndex + 1 }}</span><h3 [id]="'skill-group-' + groupIndex">{{ group.title }}</h3></div>
+          <p>{{ group.description }}</p>
+        </header>
+        @if (group.items; as skills) {
+          <div class="skill-grid">
+            @for (skill of skills; track skill.name; let skillIndex = $index) {
+              <article class="skill-flip-card" tabindex="0" [style.--skill-index]="skillIndex" [attr.aria-label]="skill.name + ': focus or hover to read more'">
+                <div class="skill-flip-inner">
+                  <div class="skill-face skill-front">
+                    <span class="skill-icon"><i [class]="skill.icon" aria-hidden="true"></i></span>
+                    <strong>{{ skill.name }}</strong><small>{{ group.title }}</small>
+                    <span class="skill-turn-hint"><i class="bi bi-arrow-repeat" aria-hidden="true"></i> Flip to explore</span>
+                  </div>
+                  <div class="skill-face skill-back">
+                    <span class="skill-back-icon"><i [class]="skill.icon" aria-hidden="true"></i></span>
+                    <strong>{{ skill.name }}</strong><p>{{ descriptionFor(skill.name, group) }}</p>
+                    <span class="skill-back-mark" aria-hidden="true">✳</span>
+                  </div>
+                </div>
+              </article>
+            }
+          </div>
+        }
+      </section>
+    }
   </div>
 </section>
