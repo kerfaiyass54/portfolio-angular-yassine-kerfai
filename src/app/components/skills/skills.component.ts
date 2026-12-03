@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
-import { StepItem, StepperComponent } from '../stepper/stepper.component';
+import { StepItem } from '../stepper/stepper.component';
 
 @Component({
   selector: 'app-skills',
   standalone: true,
-  imports: [StepperComponent],
+  imports: [],
   templateUrl: './skills.component.html',
   styleUrl: './skills.component.css',
 })
@@ -103,4 +103,34 @@ export class SkillsComponent {
       ],
     },
   ];
+  protected descriptionFor(name: string, group: StepItem): string {
+    const descriptions: Record<string, string> = {
+      Java: 'Builds reliable, object-oriented backend services and enterprise applications.',
+      Python: 'Powers automation, data processing, APIs, and machine-learning workflows.',
+      TypeScript: 'Adds type safety and maintainability to large JavaScript applications.',
+      Angular: 'Builds structured, component-driven web applications and reactive interfaces.',
+      'Spring Boot': 'Creates production-ready Java APIs, services, and microservice backends.',
+      '.NET': 'Builds performant services and APIs with the modern .NET ecosystem.',
+      PostgreSQL: 'Stores relational data with transactions, indexing, and advanced SQL queries.',
+      MongoDB: 'Handles flexible document data for applications and service integrations.',
+      Redis: 'Provides fast in-memory caching and lightweight data structures.',
+      Elasticsearch: 'Enables full-text search, log analysis, and fast analytical queries.',
+      LangChain: 'Connects language models with prompts, tools, and external data sources.',
+      LangGraph: 'Orchestrates stateful, multi-step workflows and collaborating AI agents.',
+      RAG: 'Grounds model responses in relevant documents retrieved from a knowledge base.',
+      'Tool Calling': 'Lets AI workflows invoke validated application functions and services.',
+      'Multi-Agent Systems': 'Splits complex tasks across specialized agents with coordinated outputs.',
+      Docker: 'Packages applications and dependencies into reproducible containers.',
+      Kubernetes: 'Orchestrates containerized workloads, scaling, and service recovery.',
+      'CI/CD': 'Automates build, test, validation, and delivery pipelines.',
+      'Apache Kafka': 'Streams events between distributed services with durable messaging.',
+      Keycloak: 'Centralizes identity, authentication, and role-based access management.',
+      Playwright: 'Automates realistic browser interactions for end-to-end testing.',
+      'REST APIs': 'Defines resource-oriented HTTP contracts for service communication.',
+      OAuth2: 'Delegates secure access through standardized authorization flows.',
+      JWT: 'Carries signed claims used by services to validate identity and permissions.',
+    };
+    return descriptions[name] ?? `${name} is part of my ${group.title.toLowerCase()} toolkit: ${group.description}`;
+  }
+
 }
