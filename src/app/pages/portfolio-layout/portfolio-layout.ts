@@ -33,10 +33,10 @@ export class PortfolioLayout implements AfterViewInit, OnDestroy {
     { label: this.i18n.text('nav.links'), icon: 'bi bi-link-45deg', href: '#links' },
   ]);
   protected readonly languageOptions = [
-    { code: 'en', label: 'EN' },
-    { code: 'fr', label: 'FR' },
-    { code: 'ar', label: 'AR' },
-    { code: 'de', label: 'DE' },
+    { code: 'en', label: 'EN', flag: 'gb' },
+    { code: 'fr', label: 'FR', flag: 'fr' },
+    { code: 'ar', label: 'AR', flag: 'tn' },
+    { code: 'de', label: 'DE', flag: 'de' },
   ];
 
   protected toggleTheme(): void {

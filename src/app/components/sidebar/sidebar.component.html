@@ -29,7 +29,8 @@
           [attr.aria-pressed]="language.code === selectedLanguage()"
           (click)="languageChange.emit(language.code)"
         >
-          {{ language.label }}
+          <span class="fi fi-{{ language.flag }} language-flag" aria-hidden="true"></span>
+          <span>{{ language.label }}</span>
         </button>
       }
     </div>
