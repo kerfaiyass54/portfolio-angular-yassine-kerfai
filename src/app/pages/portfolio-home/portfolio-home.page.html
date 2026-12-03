@@ -27,9 +27,10 @@
       >
         <i class="bi bi-arrow-left" aria-hidden="true"></i>
       </button>
-      <div class="projects-viewport">
+      <div class="projects-viewport" tabindex="0" (pointerdown)="onCarouselPointerDown($event)" (pointerup)="onCarouselPointerUp($event)" (pointercancel)="onCarouselPointerUp($event)" (keydown)="onCarouselKeydown($event)" [attr.aria-label]="i18n.text('projects.aria') + '. Use arrow keys or swipe to browse.'">
         <div
           class="projects-track"
+          aria-live="polite"
           [class]="'projects-track carousel-' + carouselDirection + '-' + carouselAnimationKey"
         >
           @for (project of visibleProjects; track project.number) {
@@ -69,7 +70,7 @@
           type="button"
           [class.is-active]="index === activeProjectIndex"
           [attr.aria-label]="i18n.text('projects.show') + ' ' + project.title"
-          (click)="activeProjectIndex = index"
+          (click)="goToProject(index)"
         ></button>
       }
     </div>
