@@ -280,3 +280,11 @@
     transition: none;
   }
 }
+
+/* Compact flag treatment for the language selector. */
+.language-switch button { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 34px; }
+.language-flag { display: inline-block; width: 16px; height: 12px; border-radius: 2px; box-shadow: 0 1px 3px #0002; transform-origin: center; transition: transform .28s cubic-bezier(.2,.75,.2,1), filter .28s; }
+.language-switch button:hover .language-flag { transform: translateY(-2px) rotate(-5deg) scale(1.13); filter: saturate(1.25); }
+.language-switch button.selected .language-flag { animation: flag-arrive .45s cubic-bezier(.2,.75,.2,1) both; }
+@keyframes flag-arrive { from { opacity: .5; transform: scale(.65) rotate(-12deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
+@media (prefers-reduced-motion: reduce) { .language-flag, .language-switch button.selected .language-flag { animation: none; transition: none; } }
