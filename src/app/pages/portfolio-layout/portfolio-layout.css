@@ -124,6 +124,14 @@
 .portfolio-main {
   min-height: calc(100vh - 150px);
 }
+.route-loading-placeholder {
+  display: grid;
+  min-height: calc(100vh - 210px);
+  place-items: center;
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
 .portfolio-footer {
   display: flex;
   justify-content: space-between;

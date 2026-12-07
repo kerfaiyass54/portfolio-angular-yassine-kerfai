@@ -710,3 +710,24 @@
 @media (max-width: 700px) {
   .projects-track .project-card:nth-child(n + 2) { display: none; }
 }
+
+/* Keep the projects anchor stable while its deferred content is not yet rendered. */
+.projects-defer-placeholder { min-height: 680px; padding-top: 20px; }
+.placeholder-heading, .placeholder-copy, .placeholder-cards span {
+  display: block; border: 1px solid var(--line); border-radius: 14px;
+  background: linear-gradient(100deg, var(--panel-soft), var(--panel), var(--panel-soft));
+  background-size: 220% 100%; animation: projects-placeholder-shimmer 1.8s ease-in-out infinite;
+}
+.placeholder-heading { width: min(340px, 70%); height: 48px; }
+.placeholder-copy { width: min(420px, 85%); height: 14px; margin-top: 18px; }
+.placeholder-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 34px; }
+.placeholder-cards span { min-height: 330px; }
+@keyframes projects-placeholder-shimmer { to { background-position: -220% 0; } }
+@media (max-width: 700px) {
+  .projects-defer-placeholder { min-height: 620px; }
+  .placeholder-cards { grid-template-columns: 1fr; }
+  .placeholder-cards span:nth-child(n + 2) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .placeholder-heading, .placeholder-copy, .placeholder-cards span { animation: none; }
+}
