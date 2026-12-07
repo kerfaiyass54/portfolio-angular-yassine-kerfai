@@ -3,16 +3,17 @@ import {
   ChangeDetectionStrategy,
   DestroyRef,
   computed,
+  effect,
   inject,
   viewChild,
 } from '@angular/core';
-import { ActionDialogComponent } from '../../components/action-dialog/action-dialog.component';
+import type { ActionDialogComponent } from '../../components/action-dialog/action-dialog.component';
 import { EducationComponent } from '../../components/education/education.component';
 import { HeroPageComponent } from '../../components/hero-page/hero-page.component';
 import { ProfileDetailsComponent } from '../../components/profile-details/profile-details.component';
 import { SkillsComponent } from '../../components/skills/skills.component';
 import { ScrollRevealDirective } from '../../directives/scroll-reveal.directive';
-import { StepItem, StepperComponent } from '../../components/stepper/stepper.component';
+import type { StepItem } from '../../components/stepper/stepper.component';
 import { LanguageService } from '../../services/language.service';
 
 interface PortfolioProject {
@@ -36,8 +37,6 @@ interface PortfolioProject {
     EducationComponent,
     SkillsComponent,
     ScrollRevealDirective,
-    ActionDialogComponent,
-    StepperComponent,
   ],
   templateUrl: './portfolio-home.page.html',
   styleUrl: './portfolio-home.page.css',
@@ -201,11 +200,14 @@ export class PortfolioHomePage {
   ];
 
   protected activeProjectIndex = 0;
-  protected selectedProject: PortfolioProject | null = null;
+  protected readonly selectedProject = signal<PortfolioProject | null>(null);
   protected carouselDirection: 'forward' | 'backward' = 'forward';
   protected carouselAnimationKey = 0;
   private pointerStartX: number | null = null;
-  private readonly projectDialog = viewChild.required<ActionDialogComponent>('projectDialog');
+  private readonly projectDialog = viewChild<ActionDialogComponent>('projectDialog');
+  private readonly openProjectDialogEffect = effect(() => {
+    if (this.selectedProject() && this.projectDialog()) this.projectDialog()?.openDialog();
+  });
 
   protected get visibleProjects(): PortfolioProject[] {
     return Array.from(
@@ -264,10 +266,7 @@ export class PortfolioHomePage {
   }
 
   protected openProject(project: PortfolioProject): void {
-    this.selectedProject = project;
-    queueMicrotask(() => {
-      if (!this.destroyRef.destroyed) this.projectDialog().openDialog();
-    });
+    this.selectedProject.set(project);
   }
 
   protected projectSteps(project: PortfolioProject): StepItem[] {
@@ -317,12 +316,12 @@ export class PortfolioHomePage {
   }
 
   protected openRepository(): void {
-    if (this.selectedProject)
-      window.open(this.selectedProject.url, '_blank', 'noopener,noreferrer');
+    const project = this.selectedProject();
+    if (project) window.open(project.url, '_blank', 'noopener,noreferrer');
   }
 
   protected clearSelectedProject(): void {
-    this.selectedProject = null;
+    this.selectedProject.set(null);
   }
 
   protected readonly links = computed(() => [
