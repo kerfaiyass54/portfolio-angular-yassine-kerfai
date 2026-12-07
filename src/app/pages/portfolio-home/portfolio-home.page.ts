@@ -6,13 +6,13 @@ import {
   inject,
   viewChild,
 } from '@angular/core';
-import type { ActionDialogComponent } from '../../components/action-dialog/action-dialog.component';
+import { ActionDialogComponent } from '../../components/action-dialog/action-dialog.component';
 import { EducationComponent } from '../../components/education/education.component';
 import { HeroPageComponent } from '../../components/hero-page/hero-page.component';
 import { ProfileDetailsComponent } from '../../components/profile-details/profile-details.component';
 import { SkillsComponent } from '../../components/skills/skills.component';
 import { ScrollRevealDirective } from '../../directives/scroll-reveal.directive';
-import type { StepItem } from '../../components/stepper/stepper.component';
+import { StepperComponent, type StepItem } from '../../components/stepper/stepper.component';
 import { LanguageService } from '../../services/language.service';
 
 interface PortfolioProject {
@@ -36,6 +36,8 @@ interface PortfolioProject {
     EducationComponent,
     SkillsComponent,
     ScrollRevealDirective,
+    ActionDialogComponent,
+    StepperComponent,
   ],
   templateUrl: './portfolio-home.page.html',
   styleUrl: './portfolio-home.page.css',
