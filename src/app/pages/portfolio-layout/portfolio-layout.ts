@@ -24,6 +24,11 @@ import { LanguageService } from '../../services/language.service';
 export class PortfolioLayout implements AfterViewInit, OnDestroy {
   protected readonly i18n = inject(LanguageService);
   protected readonly darkMode = signal(false);
+  protected readonly loadingComplete = signal(false);
+
+  protected onLoadingComplete(): void {
+    this.loadingComplete.set(true);
+  }
   protected readonly activeHref = signal('#hero');
   protected readonly links = computed<SidebarLink[]>(() => [
     { label: this.i18n.text('nav.home'), icon: 'bi bi-house-door', href: '#hero' },
