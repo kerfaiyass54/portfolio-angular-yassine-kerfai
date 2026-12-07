@@ -24,19 +24,19 @@ A responsive, animated, single-page portfolio built with **Angular 21**, standal
 
 ## 🧭 Application Sections
 
-| Area | Implementation |
-|---|---|
-| Portfolio layout | `pages/portfolio-layout` |
-| Home / project overview | `pages/portfolio-home` |
-| Hero presentation | `components/hero-page` |
-| Profile information | `components/profile-details` |
-| Education | `components/education` |
-| Skills | `components/skills` |
-| Project / action dialogs | `components/action-dialog` |
-| Cards and interactions | `components/info-card`, `flip-card` |
-| Navigation and loading | `components/sidebar`, `loading-screen` |
-| Step-based content | `components/stepper` |
-| Scroll reveal | `directives/scroll-reveal.directive.ts` |
+| Area                     | Implementation                          |
+| ------------------------ | --------------------------------------- |
+| Portfolio layout         | `pages/portfolio-layout`                |
+| Home / project overview  | `pages/portfolio-home`                  |
+| Hero presentation        | `components/hero-page`                  |
+| Profile information      | `components/profile-details`            |
+| Education                | `components/education`                  |
+| Skills                   | `components/skills`                     |
+| Project / action dialogs | `components/action-dialog`              |
+| Cards and interactions   | `components/info-card`, `flip-card`     |
+| Navigation and loading   | `components/sidebar`, `loading-screen`  |
+| Step-based content       | `components/stepper`                    |
+| Scroll reveal            | `directives/scroll-reveal.directive.ts` |
 
 The route configuration is intentionally small: the root route loads the portfolio layout and lazily loads the home page; unknown routes redirect to the root. This is a portfolio frontend, not a backend/API application.
 
@@ -59,18 +59,18 @@ flowchart TD
 
 ## 🛠️ Technology Stack
 
-| Category | Technologies |
-|---|---|
-| Framework | Angular 21.2, standalone components, Angular Router |
-| Language | TypeScript 5.9 |
-| Reactive utilities | RxJS 7 |
-| Styling | CSS, Bootstrap 5.3, Bootstrap Icons |
-| Developer icons | Devicon, Flag Icons |
-| Build tooling | Angular CLI / Angular build |
-| Testing | Vitest, jsdom |
-| Formatting | Prettier |
-| Hosting | Multi-stage Docker build, Nginx |
-| CI / quality | GitHub Actions, SonarQube, GitHub Container Registry |
+| Category           | Technologies                                         |
+| ------------------ | ---------------------------------------------------- |
+| Framework          | Angular 21.2, standalone components, Angular Router  |
+| Language           | TypeScript 5.9                                       |
+| Reactive utilities | RxJS 7                                               |
+| Styling            | CSS, Bootstrap 5.3, Bootstrap Icons                  |
+| Developer icons    | Devicon, Flag Icons                                  |
+| Build tooling      | Angular CLI / Angular build                          |
+| Testing            | Vitest, jsdom                                        |
+| Formatting         | Prettier                                             |
+| Hosting            | Multi-stage Docker build, Nginx                      |
+| CI / quality       | GitHub Actions, SonarQube, GitHub Container Registry |
 
 ## 📁 Repository Structure
 

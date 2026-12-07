@@ -1,4 +1,9 @@
-<section class="stepper" [class.large-stepper]="large()" [style.--step-accent]="steps()[activeIndex()]?.accent ?? null" [attr.aria-label]="i18n.text('stepper.aria')">
+<section
+  class="stepper"
+  [class.large-stepper]="large()"
+  [style.--step-accent]="steps()[activeIndex()]?.accent ?? null"
+  [attr.aria-label]="i18n.text('stepper.aria')"
+>
   <div class="step-track">
     @for (step of steps(); track $index; let i = $index) {
       <button
@@ -32,7 +37,9 @@
     [attr.aria-valuenow]="activeIndex() + 1"
     [attr.aria-valuemin]="1"
     [attr.aria-valuemax]="steps().length"
-    [attr.aria-label]="i18n.text('stepper.step') + ' ' + (activeIndex() + 1) + ' / ' + steps().length"
+    [attr.aria-label]="
+      i18n.text('stepper.step') + ' ' + (activeIndex() + 1) + ' / ' + steps().length
+    "
   >
     <span
       class="progress-fill"
@@ -85,9 +92,13 @@
             [disabled]="activeIndex() === 0"
             (click)="previous()"
           >
-            <i class="bi bi-arrow-left" aria-hidden="true"></i> {{ i18n.text('stepper.back') }}</button
+            <i class="bi bi-arrow-left" aria-hidden="true"></i>
+            {{ i18n.text('stepper.back') }}</button
           ><button type="button" class="next-button" (click)="next()">
-            {{ activeIndex() === steps().length - 1 ? i18n.text('stepper.finish') : i18n.text('stepper.continue')
+            {{
+              activeIndex() === steps().length - 1
+                ? i18n.text('stepper.finish')
+                : i18n.text('stepper.continue')
             }}<i class="bi bi-arrow-right" aria-hidden="true"></i>
           </button>
         </div>

@@ -450,19 +450,91 @@
 }
 
 /* Three interactive cards turn the hero into a compact introduction. */
-.hero-main { display: block; flex: 0 0 auto; padding: clamp(36px, 6vh, 66px) 0 24px; }
-.hero-copy { max-width: 100%; }
-.hero-title { font-size: clamp(68px, 9.2vw, 142px); }
-.hero-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 10px 0 28px; }
-.hero-cards app-flip-card { min-width: 0; animation: hero-card-enter .7s cubic-bezier(.2,.75,.2,1) both; }
-.hero-cards app-flip-card:nth-child(2) { animation-delay: .12s; }
-.hero-cards app-flip-card:nth-child(3) { animation-delay: .24s; }
-.hero-cards .hero-card-icon { display: grid; width: 43px; height: 43px; margin-bottom: 20px; place-items: center; border-radius: 13px; background: color-mix(in srgb, var(--accent) 12%, var(--panel)); color: var(--accent); font-size: 19px; }
-.hero-cards .back .hero-card-icon { background: #d9f35b20; color: #d9f35b; }
-.hero-cards .face { padding: clamp(18px, 2vw, 25px); }
-.hero-cards .flip-hint { margin-top: 12px; }
-.hero-cards .back-content h3 { color: #f5f1e7; }
-@keyframes hero-card-enter { from { opacity: 0; transform: translateY(24px) rotateX(5deg); } to { opacity: 1; transform: translateY(0) rotateX(0); } }
-@media (max-width: 850px) { .hero-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hero-cards app-flip-card:last-child { grid-column: 1 / -1; } }
-@media (max-width: 580px) { .hero-section { min-height: auto; } .hero-main { padding-top: 48px; } .hero-cards { grid-template-columns: 1fr; } .hero-cards app-flip-card:last-child { grid-column: auto; } }
-@media (prefers-reduced-motion: reduce) { .hero-cards app-flip-card { animation: none; } }
+.hero-main {
+  display: block;
+  flex: 0 0 auto;
+  padding: clamp(36px, 6vh, 66px) 0 24px;
+}
+.hero-copy {
+  max-width: 100%;
+}
+.hero-title {
+  font-size: clamp(68px, 9.2vw, 142px);
+}
+.hero-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  padding: 10px 0 28px;
+}
+.hero-cards app-flip-card {
+  min-width: 0;
+  animation: hero-card-enter 0.7s cubic-bezier(0.2, 0.75, 0.2, 1) both;
+}
+.hero-cards app-flip-card:nth-child(2) {
+  animation-delay: 0.12s;
+}
+.hero-cards app-flip-card:nth-child(3) {
+  animation-delay: 0.24s;
+}
+.hero-cards .hero-card-icon {
+  display: grid;
+  width: 43px;
+  height: 43px;
+  margin-bottom: 20px;
+  place-items: center;
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--accent) 12%, var(--panel));
+  color: var(--accent);
+  font-size: 19px;
+}
+.hero-cards .back .hero-card-icon {
+  background: #d9f35b20;
+  color: #d9f35b;
+}
+.hero-cards .face {
+  padding: clamp(18px, 2vw, 25px);
+}
+.hero-cards .flip-hint {
+  margin-top: 12px;
+}
+.hero-cards .back-content h3 {
+  color: #f5f1e7;
+}
+@keyframes hero-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(24px) rotateX(5deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotateX(0);
+  }
+}
+@media (max-width: 850px) {
+  .hero-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hero-cards app-flip-card:last-child {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 580px) {
+  .hero-section {
+    min-height: auto;
+  }
+  .hero-main {
+    padding-top: 48px;
+  }
+  .hero-cards {
+    grid-template-columns: 1fr;
+  }
+  .hero-cards app-flip-card:last-child {
+    grid-column: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-cards app-flip-card {
+    animation: none;
+  }
+}

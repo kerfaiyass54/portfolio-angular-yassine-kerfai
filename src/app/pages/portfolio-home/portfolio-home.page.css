@@ -691,43 +691,115 @@
 }
 
 /* Keyboard and touch-friendly carousel interaction. */
-.projects-viewport { cursor: grab; touch-action: pan-y; outline: none; }
-.projects-viewport:active { cursor: grabbing; }
-.projects-viewport:focus-visible { border-radius: 18px; outline: 3px solid var(--accent); outline-offset: 4px; }
-.carousel-dots button { transition: width .28s ease, background .28s ease, transform .28s ease; }
-.carousel-dots button:hover { transform: scale(1.25); background: var(--accent); }
-.carousel-dots button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-@media (max-width: 700px) {
-  .projects-viewport { overflow: visible; }
-  .projects-track { gap: 12px; }
-  .project-card { user-select: none; -webkit-user-select: none; }
+.projects-viewport {
+  cursor: grab;
+  touch-action: pan-y;
+  outline: none;
 }
-@media (prefers-reduced-motion: reduce) { .carousel-dots button { transition: none; } }
+.projects-viewport:active {
+  cursor: grabbing;
+}
+.projects-viewport:focus-visible {
+  border-radius: 18px;
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+.carousel-dots button {
+  transition:
+    width 0.28s ease,
+    background 0.28s ease,
+    transform 0.28s ease;
+}
+.carousel-dots button:hover {
+  transform: scale(1.25);
+  background: var(--accent);
+}
+.carousel-dots button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+@media (max-width: 700px) {
+  .projects-viewport {
+    overflow: visible;
+  }
+  .projects-track {
+    gap: 12px;
+  }
+  .project-card {
+    user-select: none;
+    -webkit-user-select: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .carousel-dots button {
+    transition: none;
+  }
+}
 
 @media (min-width: 701px) and (max-width: 900px) {
-  .projects-track .project-card:nth-child(3) { display: none; }
+  .projects-track .project-card:nth-child(3) {
+    display: none;
+  }
 }
 @media (max-width: 700px) {
-  .projects-track .project-card:nth-child(n + 2) { display: none; }
+  .projects-track .project-card:nth-child(n + 2) {
+    display: none;
+  }
 }
 
 /* Keep the projects anchor stable while its deferred content is not yet rendered. */
-.projects-defer-placeholder { min-height: 680px; padding-top: 20px; }
-.placeholder-heading, .placeholder-copy, .placeholder-cards span {
-  display: block; border: 1px solid var(--line); border-radius: 14px;
-  background: linear-gradient(100deg, var(--panel-soft), var(--panel), var(--panel-soft));
-  background-size: 220% 100%; animation: projects-placeholder-shimmer 1.8s ease-in-out infinite;
+.projects-defer-placeholder {
+  min-height: 680px;
+  padding-top: 20px;
 }
-.placeholder-heading { width: min(340px, 70%); height: 48px; }
-.placeholder-copy { width: min(420px, 85%); height: 14px; margin-top: 18px; }
-.placeholder-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 34px; }
-.placeholder-cards span { min-height: 330px; }
-@keyframes projects-placeholder-shimmer { to { background-position: -220% 0; } }
+.placeholder-heading,
+.placeholder-copy,
+.placeholder-cards span {
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: linear-gradient(100deg, var(--panel-soft), var(--panel), var(--panel-soft));
+  background-size: 220% 100%;
+  animation: projects-placeholder-shimmer 1.8s ease-in-out infinite;
+}
+.placeholder-heading {
+  width: min(340px, 70%);
+  height: 48px;
+}
+.placeholder-copy {
+  width: min(420px, 85%);
+  height: 14px;
+  margin-top: 18px;
+}
+.placeholder-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 34px;
+}
+.placeholder-cards span {
+  min-height: 330px;
+}
+@keyframes projects-placeholder-shimmer {
+  to {
+    background-position: -220% 0;
+  }
+}
 @media (max-width: 700px) {
-  .projects-defer-placeholder { min-height: 620px; }
-  .placeholder-cards { grid-template-columns: 1fr; }
-  .placeholder-cards span:nth-child(n + 2) { display: none; }
+  .projects-defer-placeholder {
+    min-height: 620px;
+  }
+  .placeholder-cards {
+    grid-template-columns: 1fr;
+  }
+  .placeholder-cards span:nth-child(n + 2) {
+    display: none;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .placeholder-heading, .placeholder-copy, .placeholder-cards span { animation: none; }
+  .placeholder-heading,
+  .placeholder-copy,
+  .placeholder-cards span {
+    animation: none;
+  }
 }

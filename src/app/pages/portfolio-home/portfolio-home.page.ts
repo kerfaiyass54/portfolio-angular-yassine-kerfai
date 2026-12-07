@@ -4,7 +4,8 @@ import {
   computed,
   effect,
   inject,
-  viewChild, signal
+  viewChild,
+  signal,
 } from '@angular/core';
 import { ActionDialogComponent } from '../../components/action-dialog/action-dialog.component';
 import { EducationComponent } from '../../components/education/education.component';

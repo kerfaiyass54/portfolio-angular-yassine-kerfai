@@ -8,7 +8,10 @@
   </header>
   <div class="skills-stepper-wrap">
     <div class="skills-stepper-note">
-      <span><i class="bi bi-grid-3x3-gap" aria-hidden="true"></i> {{ i18n.text('skills.groups') }}</span>
+      <span
+        ><i class="bi bi-grid-3x3-gap" aria-hidden="true"></i>
+        {{ i18n.text('skills.groups') }}</span
+      >
       <span>{{ i18n.text('skills.select') }}</span>
     </div>
     <app-stepper [steps]="groups()" [showNavigationControls]="false" [showStepNumbers]="false" />

@@ -5,28 +5,72 @@
   </div>
   <div class="hero-main">
     <div class="hero-copy">
-      <p class="hero-role">{{ i18n.text('role') }} <span>·</span> {{ i18n.text('layout.portfolio') }}</p>
-      <h1 class="hero-title" [attr.aria-label]="i18n.text('hero.title')"><span class="title-line">{{ i18n.text('hero.title') }}</span></h1>
+      <p class="hero-role">
+        {{ i18n.text('role') }} <span>·</span> {{ i18n.text('layout.portfolio') }}
+      </p>
+      <h1 class="hero-title" [attr.aria-label]="i18n.text('hero.title')">
+        <span class="title-line">{{ i18n.text('hero.title') }}</span>
+      </h1>
       <p class="hero-description">{{ i18n.text('hero.description') }}</p>
       <div class="hero-actions">
-        <a class="primary-action" href="#projects">{{ i18n.text('hero.primary') }} <i class="bi bi-arrow-down-right" aria-hidden="true"></i></a>
-        <a class="text-action" href="#links">{{ i18n.text('hero.secondary') }} <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+        <a class="primary-action" href="#projects"
+          >{{ i18n.text('hero.primary') }} <i class="bi bi-arrow-down-right" aria-hidden="true"></i
+        ></a>
+        <a class="text-action" href="#links"
+          >{{ i18n.text('hero.secondary') }} <i class="bi bi-arrow-up-right" aria-hidden="true"></i
+        ></a>
       </div>
     </div>
   </div>
   <div class="hero-cards" [attr.aria-label]="i18n.text('hero.cards.aria')">
-    <app-flip-card [ariaLabel]="i18n.text('hero.card1.aria')" [frontLabel]="i18n.text('hero.card1.frontLabel')" [backLabel]="i18n.text('hero.card1.backLabel')">
-      <div card-front><span class="hero-card-icon"><i class="bi bi-braces" aria-hidden="true"></i></span><h3>{{ i18n.text('hero.card1.frontTitle') }}</h3><p>{{ i18n.text('hero.card1.frontText') }}</p></div>
-      <div card-back><h3>{{ i18n.text('hero.card1.backTitle') }}</h3><p>{{ i18n.text('hero.card1.backText') }}</p></div>
+    <app-flip-card
+      [ariaLabel]="i18n.text('hero.card1.aria')"
+      [frontLabel]="i18n.text('hero.card1.frontLabel')"
+      [backLabel]="i18n.text('hero.card1.backLabel')"
+    >
+      <div card-front>
+        <span class="hero-card-icon"><i class="bi bi-braces" aria-hidden="true"></i></span>
+        <h3>{{ i18n.text('hero.card1.frontTitle') }}</h3>
+        <p>{{ i18n.text('hero.card1.frontText') }}</p>
+      </div>
+      <div card-back>
+        <h3>{{ i18n.text('hero.card1.backTitle') }}</h3>
+        <p>{{ i18n.text('hero.card1.backText') }}</p>
+      </div>
     </app-flip-card>
-    <app-flip-card [ariaLabel]="i18n.text('hero.card2.aria')" [frontLabel]="i18n.text('hero.card2.frontLabel')" [backLabel]="i18n.text('hero.card2.backLabel')">
-      <div card-front><span class="hero-card-icon"><i class="bi bi-lightbulb" aria-hidden="true"></i></span><h3>{{ i18n.text('hero.card2.frontTitle') }}</h3><p>{{ i18n.text('hero.card2.frontText') }}</p></div>
-      <div card-back><h3>{{ i18n.text('hero.card2.backTitle') }}</h3><p>{{ i18n.text('hero.card2.backText') }}</p></div>
+    <app-flip-card
+      [ariaLabel]="i18n.text('hero.card2.aria')"
+      [frontLabel]="i18n.text('hero.card2.frontLabel')"
+      [backLabel]="i18n.text('hero.card2.backLabel')"
+    >
+      <div card-front>
+        <span class="hero-card-icon"><i class="bi bi-lightbulb" aria-hidden="true"></i></span>
+        <h3>{{ i18n.text('hero.card2.frontTitle') }}</h3>
+        <p>{{ i18n.text('hero.card2.frontText') }}</p>
+      </div>
+      <div card-back>
+        <h3>{{ i18n.text('hero.card2.backTitle') }}</h3>
+        <p>{{ i18n.text('hero.card2.backText') }}</p>
+      </div>
     </app-flip-card>
-    <app-flip-card [ariaLabel]="i18n.text('hero.card3.aria')" [frontLabel]="i18n.text('hero.card3.frontLabel')" [backLabel]="i18n.text('hero.card3.backLabel')">
-      <div card-front><span class="hero-card-icon"><i class="bi bi-trophy" aria-hidden="true"></i></span><h3>{{ i18n.text('hero.card3.frontTitle') }}</h3><p>{{ i18n.text('hero.card3.frontText') }}</p></div>
-      <div card-back><h3>{{ i18n.text('hero.card3.backTitle') }}</h3><p>{{ i18n.text('hero.card3.backText') }}</p></div>
+    <app-flip-card
+      [ariaLabel]="i18n.text('hero.card3.aria')"
+      [frontLabel]="i18n.text('hero.card3.frontLabel')"
+      [backLabel]="i18n.text('hero.card3.backLabel')"
+    >
+      <div card-front>
+        <span class="hero-card-icon"><i class="bi bi-trophy" aria-hidden="true"></i></span>
+        <h3>{{ i18n.text('hero.card3.frontTitle') }}</h3>
+        <p>{{ i18n.text('hero.card3.frontText') }}</p>
+      </div>
+      <div card-back>
+        <h3>{{ i18n.text('hero.card3.backTitle') }}</h3>
+        <p>{{ i18n.text('hero.card3.backText') }}</p>
+      </div>
     </app-flip-card>
   </div>
-  <a class="scroll-note" href="#details"><span>{{ i18n.text('hero.scroll') }}</span><i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+  <a class="scroll-note" href="#details"
+    ><span>{{ i18n.text('hero.scroll') }}</span
+    ><i class="bi bi-arrow-down" aria-hidden="true"></i
+  ></a>
 </section>
