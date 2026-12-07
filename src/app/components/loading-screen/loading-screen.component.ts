@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, inject, output, signal } from '@angular/core';
 import { interval, timer } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
@@ -14,6 +14,7 @@ export class LoadingScreenComponent implements OnInit {
   protected readonly progress = signal(0);
   protected readonly visible = signal(true);
   protected readonly status = signal('Initializing workspace');
+  readonly completed = output<void>();
 
   private completionScheduled = false;
 
@@ -39,7 +40,10 @@ export class LoadingScreenComponent implements OnInit {
           this.status.set('Ready to build something great');
           timer(520)
             .pipe(takeUntilDestroyed(this.destroyRef))
-            .subscribe(() => this.visible.set(false));
+            .subscribe(() => {
+              this.visible.set(false);
+              this.completed.emit();
+            });
         }
       });
   }
