@@ -1,7 +1,6 @@
 import {
   Component,
   ChangeDetectionStrategy,
-  DestroyRef,
   computed,
   effect,
   inject,
@@ -43,7 +42,6 @@ interface PortfolioProject {
 })
 export class PortfolioHomePage {
   protected readonly i18n = inject(LanguageService);
-  private readonly destroyRef = inject(DestroyRef);
   protected readonly projects: PortfolioProject[] = [
     {
       number: '01',
@@ -205,9 +203,12 @@ export class PortfolioHomePage {
   protected carouselAnimationKey = 0;
   private pointerStartX: number | null = null;
   private readonly projectDialog = viewChild<ActionDialogComponent>('projectDialog');
-  private readonly openProjectDialogEffect = effect(() => {
-    if (this.selectedProject() && this.projectDialog()) this.projectDialog()?.openDialog();
-  });
+
+  constructor() {
+    effect(() => {
+      if (this.selectedProject() && this.projectDialog()) this.projectDialog()?.openDialog();
+    });
+  }
 
   protected get visibleProjects(): PortfolioProject[] {
     return Array.from(
